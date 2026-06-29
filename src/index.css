@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-white text-ink dark:bg-ink dark:text-white antialiased;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-electric-500/30;
+  }
+
+  :focus-visible {
+    outline: 2px solid #155EEF;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply max-w-screen2xl mx-auto px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-wideish text-electric-500 dark:text-charge;
+  }
+
+  .heading-xl {
+    @apply font-display font-semibold tracking-tightest text-4xl sm:text-5xl lg:text-6xl leading-[1.05];
+  }
+
+  .heading-lg {
+    @apply font-display font-semibold tracking-tightest text-3xl sm:text-4xl leading-[1.1];
+  }
+
+  .heading-md {
+    @apply font-display font-semibold text-2xl sm:text-3xl leading-tight;
+  }
+
+  .body-muted {
+    @apply text-muted dark:text-muted-dark;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-electric-500 text-white font-medium px-6 py-3 text-sm transition-all duration-300 hover:bg-electric-600 hover:shadow-glow active:scale-[0.97];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 dark:border-white/20 text-ink dark:text-white font-medium px-6 py-3 text-sm transition-all duration-300 hover:border-electric-500 hover:text-electric-500 active:scale-[0.97];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 text-electric-500 dark:text-charge font-medium text-sm transition-colors duration-300 hover:text-electric-600;
+  }
+
+  .card-surface {
+    @apply bg-white dark:bg-surface-dark rounded-2xl shadow-card dark:shadow-cardDark border border-ink/5 dark:border-white/5;
+  }
+
+  .readout {
+    @apply font-mono tabular-nums;
+  }
+
+  .section-pad {
+    @apply py-16 sm:py-24;
+  }
+
+  .divider-line {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-ink/10 dark:via-white/10 to-transparent;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
